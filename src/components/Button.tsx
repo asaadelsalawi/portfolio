@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 const STYLE =
-  'inline-flex items-center justify-center px-5 py-4 rounded-full bg-black text-white font-semibold w-fit hover:bg-black/80 transition-colors'
+  'inline-flex items-center justify-center px-5 py-4 rounded-full bg-black text-white font-semibold w-fit hover:bg-black/80 transition-colors disabled:opacity-50 disabled:cursor-wait'
 
 type Props = {
   children: ReactNode

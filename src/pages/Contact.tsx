@@ -19,12 +19,22 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    // Form behavior (real submission target) still to be defined, see project notes.
-    setSent(true)
+    const fd = new FormData(e.currentTarget)
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(fd)),
+      })
+      setStatus(res.ok ? 'sent' : 'error')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -34,11 +44,11 @@ export default function Contact() {
         subtitle="I'd love to connect and hear your thoughts."
       />
 
-      {sent ? (
+      {status === 'sent' ? (
         <Reveal className="w-full">
           <section className="w-full">
             <p className={`${DISPLAY} text-black`}>
-              Great news! Your message has been sent successfully.
+              Thanks! Your message is on its way. I'll get back to you soon.
             </p>
           </section>
         </Reveal>
@@ -46,20 +56,38 @@ export default function Contact() {
         <TextSection heading="Send me a message">
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             <Field label="Name">
-              <input required type="text" placeholder="e.g. Fatima Mohammed" className={FIELD} />
+              <input required name="name" maxLength={120} type="text" placeholder="e.g. Fatima Mohammed" className={FIELD} />
             </Field>
             <Field label="Email address">
-              <input required type="email" placeholder="e.g. fatima@mohammed.com" className={FIELD} />
+              <input required name="email" maxLength={200} type="email" placeholder="e.g. fatima@mohammed.com" className={FIELD} />
             </Field>
             <Field label="Message">
               <textarea
                 required
+                name="message"
+                maxLength={5000}
                 rows={6}
                 placeholder="Anything you can imagine"
                 className={`${FIELD} h-[184px] resize-none`}
               />
             </Field>
-            <Button type="submit">Send →</Button>
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute left-[-9999px] h-0 w-0 opacity-0"
+            />
+            {status === 'error' && (
+              <p role="alert" className="text-base text-[var(--color-coral-dark)]">
+                That didn't work. Please try again or write me directly at{' '}
+                <a className="underline" href="mailto:hello@elsalawi.de">hello@elsalawi.de</a>.
+              </p>
+            )}
+            <Button type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send →'}
+            </Button>
           </form>
         </TextSection>
       )}
