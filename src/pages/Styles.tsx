@@ -114,7 +114,7 @@ export default function Styles() {
       <section className="flex flex-col gap-2 w-full">
         <h2 className="text-2xl font-semibold text-black mb-6">Typography</h2>
         <p className="text-sm text-[var(--color-text-tertiary)] mb-4">
-          Font: Plus Jakarta Sans. Sizes below are mobile → desktop where
+          Font: Scoutie Sans. Sizes below are mobile → desktop where
           they differ.
         </p>
         <TypeRow

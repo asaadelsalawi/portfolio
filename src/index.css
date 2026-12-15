@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -32,7 +31,7 @@
   --color-accent: var(--color-lime);
   --color-accent-ink: var(--color-lime-dark);
 
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Scoutie Sans', system-ui, sans-serif;
 
   --radius-l: 8px;
   --radius-l2: 10px;
